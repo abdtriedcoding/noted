@@ -31,6 +31,7 @@ export default function SignUpCard({
   const [confirmPassword, setConfirmPassword] = useState('')
 
   const handleProviderSignUp = (value: 'github' | 'google') => {
+    setError('')
     setLoading(true)
     void signIn(value).finally(() => {
       setLoading(false)
@@ -39,6 +40,7 @@ export default function SignUpCard({
 
   const handleCredentialsSignUp = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
     if (password !== confirmPassword) {
       setError('Password do not match')
       return
@@ -64,8 +66,12 @@ export default function SignUpCard({
       password,
       flow: 'signUp',
     })
-      .catch(() => {
-        setError('Something went wrong')
+      .catch((err) => {
+        setError(
+          err instanceof Error && /already|exist/i.test(err.message)
+            ? 'An account with this email already exists — try signing in'
+            : 'Something went wrong'
+        )
       })
       .finally(() => {
         setLoading(false)
@@ -73,7 +79,7 @@ export default function SignUpCard({
   }
 
   return (
-    <Card className="w-[450px]">
+    <Card className="w-full max-w-[450px]">
       <CardHeader>
         <CardTitle>Signup to continue</CardTitle>
         <CardDescription>
@@ -147,7 +153,7 @@ export default function SignUpCard({
         <div className="flex flex-col space-y-3">
           <Button
             disabled={loading}
-            onClick={() => handleProviderSignUp('github')}
+            onClick={() => handleProviderSignUp('google')}
             variant={'secondary'}
           >
             <GoogleLogo className="mr-2 h-4 w-4" />

@@ -3,26 +3,28 @@
 @tailwind utilities;
 
 @layer base {
+  /* shadcn tokens mapped onto the Quire Paper palette (see quire.css) so
+     auth/legacy surfaces sit on the same warm ground as Quire itself. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 72.22% 50.59%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5% 64.9%;
+    --background: 45 61.5% 94.9%;
+    --foreground: 40 14.8% 12%;
+    --card: 46.7 100% 98.2%;
+    --card-foreground: 40 14.8% 12%;
+    --popover: 46.7 100% 98.2%;
+    --popover-foreground: 40 14.8% 12%;
+    --primary: 40 14.8% 12%;
+    --primary-foreground: 45 61.5% 94.9%;
+    --secondary: 45.6 61% 92%;
+    --secondary-foreground: 40 14.8% 12%;
+    --muted: 45.6 61% 92%;
+    --muted-foreground: 40.9 12.2% 35.3%;
+    --accent: 45.6 61% 92%;
+    --accent-foreground: 40 14.8% 12%;
+    --destructive: 4.4 72.1% 52%;
+    --destructive-foreground: 45 61.5% 94.9%;
+    --border: 43.1 39% 83.9%;
+    --input: 46 37.6% 75.5%;
+    --ring: 232.6 65.2% 56.1%;
     --radius: 0.5rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -41,25 +43,25 @@
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --background: 37.5 18.2% 8.6%;
+    --foreground: 42.9 39.6% 89.6%;
+    --card: 40 14.8% 12%;
+    --card-foreground: 42.9 39.6% 89.6%;
+    --popover: 40 14.8% 12%;
+    --popover-foreground: 42.9 39.6% 89.6%;
+    --primary: 42.9 39.6% 89.6%;
+    --primary-foreground: 37.5 18.2% 8.6%;
+    --secondary: 40 16.7% 14.1%;
+    --secondary-foreground: 42.9 39.6% 89.6%;
+    --muted: 40 16.7% 14.1%;
+    --muted-foreground: 42.9 15.6% 64.7%;
+    --accent: 40 16.7% 14.1%;
+    --accent-foreground: 42.9 39.6% 89.6%;
+    --destructive: 4.4 72.1% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38.6 14.3% 19.2%;
+    --input: 42 15.6% 25.1%;
+    --ring: 230.9 100% 78%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -75,6 +77,54 @@
     --novel-highlight-pink: #5c1a3a;
     --novel-highlight-gray: #3a3a3a;
   }
+
+  /* Bridge: Quire's own dark toggle ([data-theme="dark"]) must also drive
+     shadcn tokens, so Radix/portal surfaces match Quire even when
+     next-themes (.dark class) follows the OS and disagrees. */
+  [data-theme="dark"] {
+    --background: 37.5 18.2% 8.6%;
+    --foreground: 42.9 39.6% 89.6%;
+    --card: 40 14.8% 12%;
+    --card-foreground: 42.9 39.6% 89.6%;
+    --popover: 40 14.8% 12%;
+    --popover-foreground: 42.9 39.6% 89.6%;
+    --primary: 42.9 39.6% 89.6%;
+    --primary-foreground: 37.5 18.2% 8.6%;
+    --secondary: 40 16.7% 14.1%;
+    --secondary-foreground: 42.9 39.6% 89.6%;
+    --muted: 40 16.7% 14.1%;
+    --muted-foreground: 42.9 15.6% 64.7%;
+    --accent: 40 16.7% 14.1%;
+    --accent-foreground: 42.9 39.6% 89.6%;
+    --destructive: 4.4 72.1% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38.6 14.3% 19.2%;
+    --input: 42 15.6% 25.1%;
+    --ring: 230.9 100% 78%;
+  }
+
+  /* Inverse: an explicit Quire light choice beats an OS-driven .dark. */
+  :root.dark[data-theme="light"] {
+    --background: 45 61.5% 94.9%;
+    --foreground: 40 14.8% 12%;
+    --card: 46.7 100% 98.2%;
+    --card-foreground: 40 14.8% 12%;
+    --popover: 46.7 100% 98.2%;
+    --popover-foreground: 40 14.8% 12%;
+    --primary: 40 14.8% 12%;
+    --primary-foreground: 45 61.5% 94.9%;
+    --secondary: 45.6 61% 92%;
+    --secondary-foreground: 40 14.8% 12%;
+    --muted: 45.6 61% 92%;
+    --muted-foreground: 40.9 12.2% 35.3%;
+    --accent: 45.6 61% 92%;
+    --accent-foreground: 40 14.8% 12%;
+    --destructive: 4.4 72.1% 52%;
+    --destructive-foreground: 45 61.5% 94.9%;
+    --border: 43.1 39% 83.9%;
+    --input: 46 37.6% 75.5%;
+    --ring: 232.6 65.2% 56.1%;
+  }
 }
 
 @layer base {
@@ -86,8 +136,8 @@
   }
 }
 
-/* Editor css */
-pre {
+/* Editor css (legacy Novel editor only — keep off Quire code blocks) */
+.ProseMirror pre {
   background: #0d0d0d;
   border-radius: 0.5rem;
   color: #fff;
@@ -323,8 +373,8 @@ ul[data-type='taskList'] li[data-checked='true'] > div > p {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' style='fill: rgba(255, 255, 255, 0.5)'%3E%3Cpath d='M3,2 C2.44771525,2 2,1.55228475 2,1 C2,0.44771525 2.44771525,0 3,0 C3.55228475,0 4,0.44771525 4,1 C4,1.55228475 3.55228475,2 3,2 Z M3,6 C2.44771525,6 2,5.55228475 2,5 C2,4.44771525 2.44771525,4 3,4 C3.55228475,4 4,4.44771525 4,5 C4,5.55228475 3.55228475,6 3,6 Z M3,10 C2.44771525,10 2,9.55228475 2,9 C2,8.44771525 2.44771525,8 3,8 C3.55228475,8 4,8.44771525 4,9 C4,9.55228475 3.55228475,10 3,10 Z M7,2 C6.44771525,2 6,1.55228475 6,1 C6,0.44771525 6.44771525,0 7,0 C7.55228475,0 8,0.44771525 8,1 C8,1.55228475 7.55228475,2 7,2 Z M7,6 C6.44771525,6 6,5.55228475 6,5 C6,4.44771525 6.44771525,4 7,4 C7.55228475,4 8,4.44771525 8,5 C8,5.55228475 7.55228475,6 7,6 Z M7,10 C6.44771525,10 6,9.55228475 6,9 C6,8.44771525 6.44771525,8 7,8 C7.55228475,8 8,8.44771525 8,9 C8,9.55228475 7.55228475,10 7,10 Z'%3E%3C/path%3E%3C/svg%3E");
 }
 
-/* Custom Youtube Video CSS */
-iframe {
+/* Custom Youtube Video CSS (legacy editor only) */
+.ProseMirror iframe {
   border: 8px solid #ffd00027;
   border-radius: 4px;
   min-width: 200px;
@@ -353,5 +403,20 @@ div[data-youtube-video] > iframe {
 @media only screen and (max-width: 720px) {
   div[data-youtube-video] > iframe {
     max-height: 100px;
+  }
+}
+
+/* Auth screens: sky-700 link text is unreadable on the dark card;
+   lift it in both theme systems (next-themes .dark / Quire data-theme). */
+.dark .text-sky-700,
+:root[data-theme="dark"] .text-sky-700 {
+  color: hsl(199 89% 68%);
+}
+
+/* Auth card is fixed w-[450px]; cap it on small screens (flex shrink
+   already saves it today — this keeps it safe if layout changes). */
+@media (max-width: 520px) {
+  .w-\[450px\] {
+    max-width: calc(100vw - 32px);
   }
 }

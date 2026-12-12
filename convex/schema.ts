@@ -20,5 +20,15 @@ export default defineSchema({
     icon: v.optional(v.string()),
     coverImage: v.optional(v.string()),
     content: v.optional(v.string()),
+    // Quire integration (all optional/backward-compatible):
+    parentId: v.optional(v.string()),
+    favorite: v.optional(v.boolean()),
+    tags: v.optional(v.array(v.string())),
+    kind: v.optional(v.union(v.literal('doc'), v.literal('database'))),
+    // JSON payload: Block[] for doc kind, {columns,rows,dbView} for database kind
+    blocksData: v.optional(v.string()),
+    // gradient cover key (coverImage above remains the uploaded-image cover)
+    cover: v.optional(v.string()),
+    updatedAt: v.optional(v.number()),
   }).index('by_workspace', ['workspaceId']),
 })

@@ -2,30 +2,24 @@ import { ConvexAuthNextjsServerProvider } from '@convex-dev/auth/nextjs/server'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { type Metadata } from 'next'
-import { Manrope } from 'next/font/google'
 import { Toaster } from 'sonner'
 
 import { EdgeStoreProvider } from '@/lib/edgestore'
-import { cn } from '@/lib/utils'
 
 import ConvexProvider from '@/components/providers/convex-provider'
 import ThemeProvider from '@/components/providers/theme-provider'
 
 import './globals.css'
-
-const font = Manrope({
-  subsets: ['latin'],
-  display: 'swap',
-})
+import '@/components/quire/quire.css'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Noted',
-    template: `%s | Noted`,
+    default: 'Quire — your second brain',
+    template: `%s | Quire`,
   },
   metadataBase: new URL('https://notedwebapp.vercel.app'),
   description:
-    'Noted is an all-in-one workspace application that helps you for note-making, project management, collaboration, and more.',
+    'Quire is a calm, connected workspace for your notes, ideas, projects and reading — powered by Convex.',
   keywords: [
     'Note Making',
     'Project Management',
@@ -44,37 +38,31 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://notedwebapp.vercel.app',
-    title: 'Noted',
+    title: 'Quire',
     description:
-      'Noted is an all-in-one workspace application that helps you for note-making, project management, collaboration, and more.',
-    siteName: 'Noted',
+      'Quire is a calm, connected workspace for your notes, ideas, projects and reading — powered by Convex.',
+    siteName: 'Quire',
     images: [
       {
         url: '/thumbnail.png',
         width: 1200,
         height: 630,
-        alt: 'Noted',
+        alt: 'Quire',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Noted',
+    title: 'Quire',
     description:
-      'Noted is an all-in-one workspace application that helps you for note-making, project management, collaboration, and more.',
+      'Quire is a calm, connected workspace for your notes, ideas, projects and reading — powered by Convex.',
     images: ['/thumbnail.png'],
     creator: '@abdtriedcoding',
   },
   icons: [
     {
-      media: '(prefers-color-scheme: light)',
-      url: '/logo.svg',
-      href: '/logo.svg',
-    },
-    {
-      media: '(prefers-color-scheme: dark)',
-      url: '/logo-dark.svg',
-      href: '/logo-dark.svg',
+      url: '/quire.svg',
+      href: '/quire.svg',
     },
   ],
 }
@@ -87,7 +75,15 @@ export default function RootLayout({
   return (
     <ConvexAuthNextjsServerProvider>
       <html lang="en" suppressHydrationWarning>
-        <body className={cn('antialiased', font.className)}>
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,600;0,9..144,650;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+            rel="stylesheet"
+          />
+        </head>
+        <body className="antialiased">
           <ConvexProvider>
             <EdgeStoreProvider>
               <ThemeProvider

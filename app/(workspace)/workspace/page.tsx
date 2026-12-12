@@ -48,7 +48,16 @@ export default function CreateWorkspacePage() {
   const handleCreateWorkspace = (e: React.FormEvent) => {
     e.preventDefault()
 
-    const promise = createWorkspace({ name, image: imageUrl! }).then(
+    if (!name.trim()) {
+      toast.error('Please give your workspace a name')
+      return
+    }
+    if (loading) {
+      toast.error('Image is still uploading — one moment')
+      return
+    }
+
+    const promise = createWorkspace({ name: name.trim(), image: imageUrl ?? '' }).then(
       (workspaceId) => router.push(`/workspace/${workspaceId}`)
     )
 

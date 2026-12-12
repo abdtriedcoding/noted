@@ -29,6 +29,7 @@ export default function SignInCard({
   const [loading, setLoading] = useState(false)
 
   const handleProviderSignIn = (value: 'github' | 'google') => {
+    setError('')
     setLoading(true)
     void signIn(value).finally(() => {
       setLoading(false)
@@ -37,6 +38,7 @@ export default function SignInCard({
 
   const handleCredentialsSignIn = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
     setLoading(true)
 
     void signIn('password', { email, password, flow: 'signIn' })
@@ -49,7 +51,7 @@ export default function SignInCard({
   }
 
   return (
-    <Card className="w-[450px]">
+    <Card className="w-full max-w-[450px]">
       <CardHeader>
         <CardTitle>Login to continue</CardTitle>
         <CardDescription>

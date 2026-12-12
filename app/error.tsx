@@ -1,8 +1,5 @@
 'use client'
 
-import { useEffect } from 'react'
-import { toast } from 'sonner'
-
 import { Button } from '@/components/ui/button'
 
 export default function Error({
@@ -12,10 +9,6 @@ export default function Error({
   error: Error & { digest?: string }
   reset: () => void
 }) {
-  useEffect(() => {
-    toast.error('Something went wrong')
-  }, [error])
-
   return (
     <div className="flex min-h-screen flex-col items-center justify-center space-y-2">
       <h2

@@ -20,7 +20,7 @@ export default function NotFound() {
         className="animate-fade-up text-xl font-medium opacity-0 pb-2"
         style={{ animationDelay: '0.25s', animationFillMode: 'forwards' }}
       >
-        Page not found!!
+        Page not found
       </h2>
       <Button
         className="animate-fade-up opacity-0"
